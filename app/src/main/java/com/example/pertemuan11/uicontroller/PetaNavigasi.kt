@@ -15,7 +15,6 @@ import com.example.pertemuan11.uicontroller.route.DestinasiHome
 import com.example.pertemuan11.view.DetailSiswaScreen
 import com.example.pertemuan11.view.EntrySiswaScreen
 import com.example.pertemuan11.view.HomeScreen
-import com.example.pertemuan11.view.EditSiswaScreen
 
 @Composable
 fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier: Modifier) {
