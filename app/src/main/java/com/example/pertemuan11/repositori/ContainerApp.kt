@@ -12,14 +12,7 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseurl = "http://localhost/umyTI/"
-
-//    val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    val klien = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
+    private val baseurl = "http://127.0.0.1:8080/umyTI/"
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
@@ -30,7 +23,6 @@ class DefaultContainerApp : ContainerApp {
                 isLenient = true
             }.asConverterFactory("application/json".toMediaType())
         )
-//        .client(klien)
         .build()
 
     private val retrofitService: ServiceApiSiswa by lazy {
@@ -44,6 +36,7 @@ class DefaultContainerApp : ContainerApp {
 
 class AplikasiDataSiswa : Application() {
     lateinit var container: ContainerApp
+
     override fun onCreate() {
         super.onCreate()
         this.container = DefaultContainerApp()

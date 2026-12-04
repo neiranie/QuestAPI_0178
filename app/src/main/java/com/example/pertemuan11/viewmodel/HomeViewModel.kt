@@ -1,5 +1,6 @@
 package com.example.pertemuan11.viewmodel
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -31,13 +32,10 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
-                e.printStackTrace()
+                Log.e("CEK_API", "IOException: ${e.message}", e)
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
-                e.printStackTrace()
-                StatusUiSiswa.Error
-            } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e("CEK_API", "HttpException: ${e.code()} ${e.message()}", e)
                 StatusUiSiswa.Error
             }
         }
